@@ -24,6 +24,15 @@ def test_cli_json_error(capsys: pytest.CaptureFixture[str]) -> None:
     assert body["error"]["code"] == "division_by_zero"
 
 
+def test_cli_syntax_error_precedes_json_output(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as error:
+        main(["unknown", "1", "2", "--json"])
+    assert error.value.code == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "unknown" in captured.err
+
+
 def test_cli_text_error(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["add", "not-a-number", "2"]) == 2
     assert "invalid_input" in capsys.readouterr().out
