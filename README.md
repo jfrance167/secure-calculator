@@ -132,7 +132,10 @@ python -m secure_calculator divide 10 4
 # 2.5
 ```
 
-Invalid input returns exit code `2` and a stable error code:
+Command syntax errors such as an unknown operation exit with code `2` and
+write usage details to standard error. They leave standard output empty even
+with `--json`. After parsing succeeds, invalid operands and arithmetic errors
+return exit code `2` with a stable error code on standard output.
 
 ```bash
 secure-calculator divide 10 0 --json
